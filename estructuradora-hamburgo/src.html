@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructuradora Hamburgo</title>
+<meta name="claude:search" content="Sitio web corporativo de una empresa mexicana de construcción y maquinaria. Presenta servicios de obras de urbanización, vivienda unifamiliar, albañilería, pintura, renta y venta de maquinaria, minería de mármol y renta de viviendas amuebladas, con datos de contacto. Diseño oscuro en grafito y plata con acento cobre, estilo landing page corporativa.">
+<meta name="description" content="Estructuradora Hamburgo: construcción, urbanización, vivienda, maquinaria y minería de mármol en Puebla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Idea: bloques oscuros grafito alternados con bloques claros, tipografía condensada como el logo, acento cobre para llamadas a la acción. */
+:root{
+  --grafito:#16191d;
+  --acero:#1f242a;
+  --plata:#e9ecef;
+  --niebla:#f3f4f5;
+  --cobre:#d08a3c;
+  --texto:#1a1d21;
+  --apagado:#6a727b;
+  --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--f-body);font-size:17px;line-height:1.6;color:var(--texto);background:var(--niebla)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobre);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.05;text-wrap:balance;letter-spacing:.01em}
+.kicker{font-family:var(--f-display);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:14px;color:var(--cobre)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(22,25,29,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--plata)}
+.brand img{height:44px;width:auto}
+.brand span{font-family:var(--f-display);font-weight:600;font-size:21px;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-size:12px;letter-spacing:.42em;font-weight:500;color:#aeb4ba;margin-top:3px}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{color:#cdd2d7;text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.04em}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:2px solid var(--cobre);background:var(--cobre);color:#17120a;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--cobre)}
+.btn.ghost{background:transparent;color:var(--plata);border-color:rgba(255,255,255,.35)}
+.btn.ghost:hover{border-color:var(--plata);color:#fff}
+nav .btn{padding:8px 18px;font-size:16px;color:#17120a}
+nav .btn:hover{color:var(--cobre)}
+
+/* hero */
+.hero{background:radial-gradient(1000px 500px at 85% 20%,#2c333b 0,transparent 60%),var(--grafito);color:var(--plata);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding:96px 0 88px}
+.hero h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase;margin:16px 0 22px}
+.hero h1 em{font-style:normal;color:var(--cobre)}
+.hero p.lead{font-size:19px;color:#b9c0c7;max-width:54ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .emblem{display:flex;justify-content:center}
+.hero .emblem img{width:min(360px,80%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+.strip{position:relative;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.18)}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.strip li{padding:22px 24px;border-left:1px solid rgba(255,255,255,.1)}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-family:var(--f-display);font-size:26px;font-weight:600;color:#fff;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+.strip span{font-size:14px;color:#98a0a8}
+
+/* secciones */
+section{padding:96px 0}
+.head{max-width:720px;margin-bottom:52px}
+.head h2{font-size:clamp(36px,4.8vw,58px);text-transform:uppercase;margin:10px 0 14px}
+.head p{color:var(--apagado)}
+
+/* servicios */
+.grupos{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.grupo{background:#fff;border:1px solid #dde0e3;border-top:4px solid var(--grafito);padding:34px 34px 30px;display:flex;flex-direction:column;gap:18px}
+.grupo .num{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.2em;color:var(--cobre)}
+.grupo h3{font-size:34px;text-transform:uppercase}
+.grupo p.desc{color:var(--apagado);font-size:16px}
+.grupo ul{list-style:none;display:grid;gap:0;margin-top:4px}
+.grupo li{padding:12px 0 12px 22px;border-top:1px solid #e6e8ea;position:relative;font-weight:500}
+.grupo li::before{content:"";position:absolute;left:0;top:21px;width:10px;height:2px;background:var(--cobre)}
+.grupo.oscuro{background:var(--grafito);color:var(--plata);border-color:var(--grafito);border-top-color:var(--cobre)}
+.grupo.oscuro p.desc{color:#9aa2aa}
+.grupo.oscuro li{border-color:rgba(255,255,255,.1)}
+
+/* nosotros */
+.nosotros{background:var(--grafito);color:var(--plata)}
+.nosotros .cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.nosotros h2{font-size:clamp(36px,4.8vw,58px);text-transform:uppercase;margin:10px 0 22px}
+.nosotros p{color:#b4bbc2;margin-bottom:16px}
+.valores{display:grid;gap:0;list-style:none}
+.valores li{display:grid;grid-template-columns:56px 1fr;gap:6px 18px;padding:24px 0;border-top:1px solid rgba(255,255,255,.12)}
+.valores li:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.valores .n{font-family:var(--f-display);font-size:34px;color:var(--cobre);font-weight:600;line-height:1}
+.valores h3{font-size:24px;text-transform:uppercase;letter-spacing:.06em}
+.valores p{margin:2px 0 0;font-size:16px;grid-column:2}
+
+/* proceso */
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:p}
+.paso{padding:0 28px 0 0;border-top:3px solid var(--grafito);padding-top:22px}
+.paso::before{counter-increment:p;content:"0" counter(p);font-family:var(--f-display);font-weight:600;font-size:44px;color:var(--cobre);display:block;line-height:1;margin-bottom:12px}
+.paso h3{font-size:25px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.paso p{color:var(--apagado);font-size:16px}
+
+/* contacto */
+.contacto{background:var(--plata);border-top:1px solid #d5d9dc}
+.contacto .cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.contacto h2{font-size:clamp(36px,4.8vw,58px);text-transform:uppercase;margin:10px 0 18px}
+.datos{list-style:none;margin-top:30px;display:grid;gap:0}
+.datos li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:16px 0;border-top:1px solid #c9ced2;align-items:baseline}
+.datos li:last-child{border-bottom:1px solid #c9ced2}
+.datos .k{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--apagado)}
+.datos a{font-weight:600;text-decoration:none;font-size:19px;word-break:break-word}
+.datos a:hover{color:#8a561a;text-decoration:underline}
+form{background:#fff;border:1px solid #d1d5d9;border-top:4px solid var(--cobre);padding:34px;display:grid;gap:18px}
+form h3{font-size:30px;text-transform:uppercase}
+.campo{display:grid;gap:6px}
+label{font-family:var(--f-display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#444b52}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #bcc2c7;background:#fbfbfc;color:var(--texto);border-radius:0;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--cobre);outline-offset:0;border-color:var(--cobre)}
+textarea{min-height:120px;resize:vertical}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .btn{width:100%}
+.nota{font-size:14px;color:var(--apagado)}
+#salida{display:none;font-size:15px;background:var(--niebla);border-left:4px solid var(--cobre);padding:14px 16px;gap:10px}
+#salida.on{display:grid}
+#salida pre{white-space:pre-wrap;font-family:var(--f-body);font-size:14px;color:#3b4148}
+#salida .acc{display:flex;flex-wrap:wrap;gap:10px}
+#salida .btn{width:auto;padding:9px 18px;font-size:16px}
+
+/* pie */
+footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14px}
+.pie{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+.pie img{height:92px;width:auto;margin-bottom:14px}
+.pie h4{font-family:var(--f-display);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--plata);font-size:15px;margin-bottom:12px}
+.pie ul{list-style:none;display:grid;gap:7px}
+.pie a{text-decoration:none}
+.pie a:hover{color:#fff}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:24px}
+
+@media (max-width:900px){
+  nav ul li:not(:last-child){display:none}
+  .hero .wrap{grid-template-columns:1fr;padding:64px 0 56px;gap:36px}
+  .hero .emblem{order:-1;justify-content:flex-start}
+  .hero .emblem img{width:150px}
+  .strip ul{grid-template-columns:1fr 1fr}
+  .strip li:nth-child(3){border-left:0;padding-left:0}
+  .strip li{border-top:1px solid rgba(255,255,255,.1)}
+  .strip li:nth-child(-n+2){border-top:0}
+  section{padding:68px 0}
+  .grupos,.nosotros .cols,.contacto .cols{grid-template-columns:1fr;gap:36px}
+  .pasos{grid-template-columns:1fr 1fr;row-gap:36px}
+  .pie{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .brand span{font-size:17px}.brand img{height:38px}
+  .pasos,.dos{grid-template-columns:1fr}
+  .datos li{grid-template-columns:1fr;gap:2px}
+  form{padding:24px 20px}.grupo{padding:26px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Estructuradora Hamburgo, inicio">
+      <img src="@@MARCA@@" alt="" width="44" height="55">
+      <span>Estructuradora<small>HAMBURGO</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a class="btn" href="#contacto">Cotizar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Construcción · Maquinaria · Minería</p>
+        <h1>Obras sólidas.<br><em>Equipo propio.</em><br>Material de origen.</h1>
+        <p class="lead">Estructuradora Hamburgo construye urbanización y vivienda, renta y vende maquinaria pesada y extrae mármol. Desde Cuautlancingo, Puebla, atendemos proyectos de principio a fin.</p>
+        <div class="cta">
+          <a class="btn" href="#contacto">Solicitar cotización</a>
+          <a class="btn ghost" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="emblem"><img src="@@LOGO@@" alt="Logotipo de Estructuradora Hamburgo" width="360" height="275"></div>
+    </div>
+    <div class="strip">
+      <div class="wrap">
+        <ul>
+          <li><b>Desde 2025</b><span>En operación</span></li>
+          <li><b>9 giros</b><span>Registrados en una sola empresa</span></li>
+          <li><b>S.A. de C.V.</b><span>Persona moral constituida</span></li>
+          <li><b>Puebla</b><span>Base en Cuautlancingo</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Servicios</p>
+        <h2>Todo lo que una obra necesita, en un solo proveedor</h2>
+        <p>Cuatro líneas de trabajo que se complementan: construimos, ponemos la maquinaria, damos los acabados y aportamos material.</p>
+      </div>
+      <div class="grupos">
+        <article class="grupo">
+          <span class="num">01</span>
+          <h3>Construcción</h3>
+          <p class="desc">Obra civil de la excavación al acabado, para desarrolladores, constructores y particulares.</p>
+          <ul>
+            <li>Construcción de obras de urbanización</li>
+            <li>Construcción de vivienda unifamiliar</li>
+            <li>Trabajos de albañilería</li>
+            <li>Trabajos de pintura y otros cubrimientos de paredes</li>
+          </ul>
+        </article>
+        <article class="grupo oscuro">
+          <span class="num">02</span>
+          <h3>Maquinaria y equipo</h3>
+          <p class="desc">Renta y venta de equipo para construcción, minería y manejo de materiales.</p>
+          <ul>
+            <li>Alquiler de maquinaria para construcción, minería y actividades forestales</li>
+            <li>Alquiler de equipo para levantar, mover y acomodar materiales</li>
+            <li>Comercio al por mayor de maquinaria y equipo para la construcción y la minería</li>
+            <li>Comercio al por mayor de otra maquinaria y equipo de uso general</li>
+          </ul>
+        </article>
+        <article class="grupo oscuro">
+          <span class="num">03</span>
+          <h3>Minería de mármol</h3>
+          <p class="desc">Extracción de mármol como materia prima para obra y acabados.</p>
+          <ul>
+            <li>Minería de mármol</li>
+          </ul>
+        </article>
+        <article class="grupo">
+          <span class="num">04</span>
+          <h3>Inmuebles</h3>
+          <p class="desc">Opciones de hospedaje y estancia con mobiliario incluido.</p>
+          <ul>
+            <li>Alquiler de viviendas amuebladas</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="nosotros">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Nosotros</p>
+        <h2>Una estructuradora, no solo un contratista</h2>
+        <p>Estructuradora Hamburgo nació en marzo de 2025 en Cuautlancingo, Puebla. Reunimos en una misma empresa la construcción, la maquinaria y el material, para que cada proyecto avance sin depender de varios proveedores.</p>
+        <p>Somos una empresa formalmente constituida y activa en el padrón del SAT.</p>
+      </div>
+      <ul class="valores">
+        <li><span class="n">01</span><h3>Todo bajo un mismo techo</h3><p>Obra, equipo y material coordinados por el mismo equipo, con un solo interlocutor.</p></li>
+        <li><span class="n">02</span><h3>Maquinaria disponible</h3><p>Renta y venta de equipo para mover tierra, levantar y acomodar material.</p></li>
+        <li><span class="n">03</span><h3>Formalidad y facturación</h3><p>Sociedad anónima de capital variable, activa en el padrón del SAT.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Cómo trabajamos</p>
+        <h2>De la primera llamada a la entrega</h2>
+      </div>
+      <div class="pasos">
+        <div class="paso"><h3>Contacto</h3><p>Nos cuentas qué necesitas, dónde y para cuándo.</p></div>
+        <div class="paso"><h3>Visita y alcance</h3><p>Revisamos el sitio y definimos trabajos, equipo y material.</p></div>
+        <div class="paso"><h3>Cotización</h3><p>Recibes propuesta con conceptos, tiempos y condiciones claras.</p></div>
+        <div class="paso"><h3>Ejecución</h3><p>Arrancamos la obra y te mantenemos informado hasta la entrega.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Contacto</p>
+        <h2>Cuéntanos tu proyecto</h2>
+        <p>Escríbenos o llámanos. Te respondemos con una propuesta para tu obra, tu renta de equipo o tu pedido de material.</p>
+        <ul class="datos">
+          <li><span class="k">Teléfono</span><a href="tel:+522224514984">222 451 4984</a></li>
+          <li><span class="k">WhatsApp</span><a href="https://wa.me/522224514984">Enviar mensaje</a></li>
+          <li><span class="k">Correo</span><a href="mailto:Contacto@reestructuradoramburgo.site">Contacto@reestructuradoramburgo.site</a></li>
+          <li><span class="k">Ubicación</span><span>Cuautlancingo, Puebla, México</span></li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <h3>Solicita una cotización</h3>
+        <div class="dos">
+          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+          <div class="campo"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="campo">
+          <label for="serv">Servicio de interés</label>
+          <select id="serv" name="serv">
+            <option>Construcción de vivienda</option>
+            <option>Obras de urbanización</option>
+            <option>Albañilería y pintura</option>
+            <option>Alquiler de maquinaria y equipo</option>
+            <option>Compra de maquinaria y equipo</option>
+            <option>Mármol</option>
+            <option>Alquiler de vivienda amueblada</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="campo"><label for="msg">Cuéntanos de tu proyecto</label><textarea id="msg" name="msg" placeholder="Ubicación, medidas aproximadas, fechas…"></textarea></div>
+        <button class="btn" type="submit">Preparar mensaje</button>
+        <p class="nota">Este formulario arma tu mensaje para enviarlo por WhatsApp o copiarlo a tu correo.</p>
+        <div id="salida" role="status" aria-live="polite">
+          <pre id="texto"></pre>
+          <div class="acc">
+            <a class="btn" id="wa" href="https://wa.me/522224514984">Enviar por WhatsApp</a>
+            <button class="btn ghost" type="button" id="copiar" style="color:#2b3036;border-color:#9aa1a8">Copiar mensaje</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie">
+      <div>
+        <img src="@@LOGO@@" alt="Estructuradora Hamburgo" width="120" height="92">
+        <p>Construcción, maquinaria y minería de mármol.</p>
+      </div>
+      <div>
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Construcción</a></li>
+          <li><a href="#servicios">Maquinaria y equipo</a></li>
+          <li><a href="#servicios">Minería de mármol</a></li>
+          <li><a href="#servicios">Inmuebles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li>222 451 4984</li>
+          <li>Contacto@reestructuradoramburgo.site</li>
+          <li>Cuautlancingo, Puebla</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Estructuradora Hamburgo, S.A. de C.V. Todos los derechos reservados.</span>
+      <span>RFC EHA250305E20</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f=document.getElementById('form'),out=document.getElementById('salida'),t=document.getElementById('texto'),wa=document.getElementById('wa'),cp=document.getElementById('copiar');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=f.nombre.value.trim();
+    if(!n){f.nombre.focus();f.nombre.setCustomValidity('Escribe tu nombre');f.nombre.reportValidity();f.nombre.setCustomValidity('');return;}
+    var m='Hola, soy '+n+'. Me interesa: '+f.serv.value+'.'+(f.msg.value.trim()?'\n'+f.msg.value.trim():'')+(f.tel.value.trim()?'\nMi teléfono: '+f.tel.value.trim():'');
+    t.textContent=m;
+    wa.href='https://wa.me/522224514984?text='+encodeURIComponent(m);
+    out.classList.add('on');
+  });
+  cp.addEventListener('click',function(){
+    try{navigator.clipboard.writeText(t.textContent).then(function(){cp.textContent='Copiado'},function(){cp.textContent='Selecciona y copia el texto'})}catch(x){cp.textContent='Selecciona y copia el texto'}
+  });
+})();
+</script>
+</body>
+</html>

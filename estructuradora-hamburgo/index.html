@@ -86,6 +86,16 @@ section{padding:96px 0}
 .grupo.oscuro p.desc{color:#9aa2aa}
 .grupo.oscuro li{border-color:rgba(255,255,255,.1)}
 
+
+/* galería */
+.galeria{background:#fff;border-top:1px solid #dde0e3}
+.fotos{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:repeat(2,300px);gap:20px}
+.foto{position:relative;overflow:hidden;background:var(--grafito);margin:0}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto:first-child{grid-row:span 2}
+.foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(transparent,rgba(10,12,15,.85));color:#fff;font-family:var(--f-display);font-weight:600;font-size:21px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:900px){.fotos{grid-template-columns:1fr;grid-template-rows:none}.foto{height:300px}.foto:first-child{grid-row:auto;height:380px}}
+
 /* nosotros */
 .nosotros{background:var(--grafito);color:var(--plata)}
 .nosotros .cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
@@ -175,6 +185,7 @@ footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14p
     <nav aria-label="Principal">
       <ul>
         <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#obras">Obras</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#proceso">Cómo trabajamos</a></li>
         <li><a class="btn" href="#contacto">Cotizar</a></li>
@@ -255,6 +266,21 @@ footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14p
             <li>Alquiler de viviendas amuebladas</li>
           </ul>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="obras" class="galeria">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Obras</p>
+        <h2>Así se ve nuestro trabajo</h2>
+        <p>Vivienda, estructura y cimbra: el trabajo de obra civil que hacemos cada día.</p>
+      </div>
+      <div class="fotos">
+        <figure class="foto"><img src="img/vivienda.jpg" alt="Vivienda de dos niveles en obra negra con muros de tabique rojo" loading="lazy"><figcaption>Vivienda unifamiliar</figcaption></figure>
+        <figure class="foto"><img src="img/estructura.jpg" alt="Obreros con casco y chaleco sobre andamios junto a columnas de concreto y una grúa" loading="lazy"><figcaption>Estructura y colados</figcaption></figure>
+        <figure class="foto"><img src="img/cimbra.jpg" alt="Cimbra de madera y muros de tabique en una obra" loading="lazy"><figcaption>Cimbra y albañilería</figcaption></figure>
       </div>
     </div>
   </section>

@@ -51,7 +51,7 @@ nav .btn{padding:8px 18px;font-size:16px;color:#17120a}
 nav .btn:hover{color:var(--cobre)}
 
 /* hero */
-.hero{background:radial-gradient(1000px 500px at 85% 20%,#2c333b 0,transparent 60%),var(--grafito);color:var(--plata);position:relative;overflow:hidden}
+.hero{background:linear-gradient(90deg,rgba(22,25,29,.96) 0,rgba(22,25,29,.82) 55%,rgba(22,25,29,.62) 100%),url(img/estructura.jpg) center/cover,var(--grafito);color:var(--plata);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding:96px 0 88px}
 .hero h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase;margin:16px 0 22px}
@@ -94,6 +94,30 @@ section{padding:96px 0}
 .foto img{width:100%;height:100%;object-fit:cover}
 .foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(transparent,rgba(10,12,15,.85));color:#fff;font-family:var(--f-display);font-weight:600;font-size:21px;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:900px){.fotos{grid-template-columns:1fr;grid-template-rows:none}.foto{height:340px}}
+
+
+/* fotos repartidas */
+.ph{margin:0;overflow:hidden;background:var(--grafito)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.split{background:#fff;border-top:1px solid #dde0e3;border-bottom:1px solid #dde0e3;padding:0}
+.split .cols{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.split .ph{min-height:440px}
+.split .txt{padding:72px 0 72px 64px;align-self:center}
+.split h2{font-size:clamp(34px,4.4vw,52px);text-transform:uppercase;margin:10px 0 18px}
+.split p{color:var(--apagado);max-width:46ch}
+.split ul{list-style:none;margin-top:24px;display:grid}
+.split li{padding:12px 0 12px 22px;border-top:1px solid #e1e4e6;position:relative;font-weight:500}
+.split li::before{content:"";position:absolute;left:0;top:21px;width:10px;height:2px;background:var(--cobre)}
+.nosotros .ph{margin-top:30px;height:300px}
+.proc-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:52px}
+.proc-top .head{margin-bottom:0}
+.proc-top .ph{height:280px}
+@media (max-width:900px){
+  .split .cols,.proc-top{grid-template-columns:1fr}
+  .split .ph{min-height:300px;order:-1}
+  .split .txt{padding:44px 0}
+  .proc-top{gap:28px}
+}
 
 /* nosotros */
 .nosotros{background:var(--grafito);color:var(--plata)}
@@ -184,7 +208,6 @@ footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14p
     <nav aria-label="Principal">
       <ul>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#obras">Obras</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#proceso">Cómo trabajamos</a></li>
         <li><a class="btn" href="#contacto">Cotizar</a></li>
@@ -269,18 +292,14 @@ footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14p
     </div>
   </section>
 
-  <section id="obras" class="galeria">
-    <div class="wrap">
-      <div class="head">
-        <p class="kicker">Obras</p>
-        <h2>Así se ve nuestro trabajo</h2>
-        <p>Cimentación, vivienda, estructura y cimbra: el trabajo de obra civil que hacemos cada día.</p>
-      </div>
-      <div class="fotos">
-        <figure class="foto"><img src="img/vivienda.jpg" alt="Vivienda de dos niveles en obra negra con muros de tabique rojo" loading="lazy"><figcaption>Vivienda unifamiliar</figcaption></figure>
-        <figure class="foto"><img src="img/cimentacion.jpg" alt="Obra al inicio con losa de cimentación, varillas y muros de tabique en construcción" loading="lazy"><figcaption>Cimentación y muros</figcaption></figure>
-        <figure class="foto"><img src="img/estructura.jpg" alt="Obreros con casco y chaleco sobre andamios junto a columnas de concreto y una grúa" loading="lazy"><figcaption>Estructura y colados</figcaption></figure>
-        <figure class="foto"><img src="img/cimbra.jpg" alt="Cimbra de madera y muros de tabique en una obra" loading="lazy"><figcaption>Cimbra y albañilería</figcaption></figure>
+  <section class="split" aria-label="Del terreno a la entrega">
+    <div class="wrap cols">
+      <figure class="ph"><img src="img/cimentacion.jpg" alt="Obra al inicio con losa de cimentación, varillas y muros de tabique en construcción" loading="lazy"></figure>
+      <div class="txt">
+        <p class="kicker">Del terreno a la entrega</p>
+        <h2>Empezamos desde la cimentación</h2>
+        <p>Cada obra arranca con una base bien hecha. Nos encargamos de la losa, los muros y la estructura, y seguimos hasta los acabados.</p>
+        <ul><li>Cimentación y losas</li><li>Muros, castillos y estructura</li><li>Acabados y pintura</li></ul>
       </div>
     </div>
   </section>
@@ -292,6 +311,7 @@ footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14p
         <h2>Una estructuradora, no solo un contratista</h2>
         <p>Estructuradora Hamburgo nació en marzo de 2025 en Cuautlancingo, Puebla. Reunimos en una misma empresa la construcción, la maquinaria y el material, para que cada proyecto avance sin depender de varios proveedores.</p>
         <p>Somos una empresa formalmente constituida y activa en el padrón del SAT.</p>
+        <figure class="ph"><img src="img/vivienda.jpg" alt="Vivienda de dos niveles en obra negra con muros de tabique rojo" loading="lazy"></figure>
       </div>
       <ul class="valores">
         <li><span class="n">01</span><h3>Todo bajo un mismo techo</h3><p>Obra, equipo y material coordinados por el mismo equipo, con un solo interlocutor.</p></li>
@@ -303,9 +323,12 @@ footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14p
 
   <section id="proceso">
     <div class="wrap">
-      <div class="head">
-        <p class="kicker">Cómo trabajamos</p>
-        <h2>De la primera llamada a la entrega</h2>
+      <div class="proc-top">
+        <div class="head">
+          <p class="kicker">Cómo trabajamos</p>
+          <h2>De la primera llamada a la entrega</h2>
+        </div>
+        <figure class="ph"><img src="img/cimbra.jpg" alt="Cimbra de madera y muros de tabique en una obra" loading="lazy"></figure>
       </div>
       <div class="pasos">
         <div class="paso"><h3>Contacto</h3><p>Nos cuentas qué necesitas, dónde y para cuándo.</p></div>

@@ -51,16 +51,17 @@ nav .btn{padding:8px 18px;font-size:16px;color:#17120a}
 nav .btn:hover{color:var(--cobre)}
 
 /* hero */
-.hero{background:linear-gradient(90deg,rgba(22,25,29,.96) 0,rgba(22,25,29,.82) 55%,rgba(22,25,29,.62) 100%),url(img/estructura.jpg) center/cover,var(--grafito);color:var(--plata);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding:96px 0 88px}
+.hero{background:var(--grafito) url(img/hero-poster.jpg) center/cover;color:var(--plata);position:relative;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(22,25,29,.94) 0,rgba(22,25,29,.78) 55%,rgba(22,25,29,.55) 100%),repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding:96px 0 88px}
 .hero h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase;margin:16px 0 22px}
 .hero h1 em{font-style:normal;color:var(--cobre)}
 .hero p.lead{font-size:19px;color:#b9c0c7;max-width:54ch}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .hero .emblem{display:flex;justify-content:center}
 .hero .emblem img{width:min(360px,80%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
-.strip{position:relative;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.18)}
+.strip{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.18)}
 .strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
 .strip li{padding:22px 24px;border-left:1px solid rgba(255,255,255,.1)}
 .strip li:first-child{border-left:0;padding-left:0}
@@ -218,6 +219,7 @@ footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14p
 
 <main id="inicio">
   <div class="hero">
+    <video class="bg" id="vbg" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
     <div class="wrap">
       <div>
         <p class="kicker">Construcción · Maquinaria · Minería</p>
@@ -420,6 +422,8 @@ footer{background:var(--grafito);color:#9aa2aa;padding:56px 0 34px;font-size:14p
 
 <script>
 (function(){
+  var v=document.getElementById("vbg");
+  if(v){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}
   var f=document.getElementById('form'),out=document.getElementById('salida'),t=document.getElementById('texto'),wa=document.getElementById('wa'),cp=document.getElementById('copiar');
   f.addEventListener('submit',function(e){
     e.preventDefault();
